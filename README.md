@@ -11,6 +11,7 @@
 | 1 | [Структура программы и переменные](lesson_01/class/lesson_01.md) | — | [Домашняя работа](lesson_01/hw/report.md) |
 | 2 | — | [Консольный ввод и вывод, переменные и вычисления](lesson_02/class/classwork.md) | — |
 | 3 | — | [Условия и циклы](lesson_03/class/report.md) | — |
+| 4 | — | [Функциональная декомпозиция CLI-команды](lesson_04/class/practic.md) | — |
 
 ## Структура репозитория
 
@@ -37,6 +38,10 @@
 ├── lesson_03/
 │   └── class/
 │       └── report.md
+├── lesson_04/
+│   └── class/
+│       ├── practic.md
+│       └── typed_menu_solution.cpp
 ├── .gitignore
 ├── LICENSE
 └── README.md
