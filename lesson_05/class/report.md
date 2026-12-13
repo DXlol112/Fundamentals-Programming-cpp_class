@@ -134,3 +134,27 @@ int main() {
 
 - [Metanit 2.14 — Ссылки](https://metanit.com/cpp/tutorial/2.14.php)
 - [Metanit 3.3 — Передача аргументов по значению и по ссылке](https://metanit.com/cpp/tutorial/3.3.php)
+
+## Решение
+
+### Задание 1
+
+```cpp
+void task1(){
+    int energy, delta;
+    std::cin >> energy >> delta;
+
+    int& service = energy;
+    const int& display = energy;
+
+    service += delta;
+
+    std::cout << energy << " " << display << "\n";
+}
+```
+
+Вывод:
+
+```text
+
+```
