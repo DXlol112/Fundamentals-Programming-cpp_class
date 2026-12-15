@@ -140,21 +140,196 @@ int main() {
 ### Задание 1
 
 ```cpp
-void task1(){
+#include <iostream>
+
+int main() {
     int energy, delta;
     std::cin >> energy >> delta;
 
     int& service = energy;
     const int& display = energy;
-
     service += delta;
 
-    std::cout << energy << " " << display << "\n";
+    std::cout << energy << ' ' << display << '\n';
 }
 ```
 
-Вывод:
+**Вывод при вводе `40 15`**
 
 ```text
-
+55 55
 ```
+
+### Задание 2
+
+#### Передача по значению
+
+```cpp
+#include <iostream>
+
+void increase(int x) {
+    x += 10;
+    std::cout << x << '\n';
+}
+
+int main() {
+    int a;
+    std::cin >> a;
+    int& alias = a;
+
+    increase(alias);
+    std::cout << a << '\n';
+}
+```
+
+**Вывод при вводе `7`**
+
+```text
+17
+7
+```
+
+Параметр `x` получает копию значения `a`. Прибавление меняет только эту копию, поэтому `a` сохраняет значение `7`.
+
+#### Передача по ссылке
+
+```cpp
+#include <iostream>
+
+void increase(int& x) {
+    x += 10;
+    std::cout << x << '\n';
+}
+
+int main() {
+    int a;
+    std::cin >> a;
+    int& alias = a;
+
+    increase(alias);
+    std::cout << a << '\n';
+}
+```
+
+**Вывод при вводе `7`**
+
+```text
+17
+17
+```
+
+Параметр `x` ссылается на ту же переменную `a`, что и `alias`. Прибавление меняет `a` на `17`.
+
+### Задание 3
+
+```cpp
+#include <iostream>
+
+void exchange(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int left, right;
+    std::cin >> left >> right;
+
+    exchange(left, right);
+    std::cout << left << ' ' << right << '\n';
+}
+```
+
+**Вывод при вводе `25 80`**
+
+```text
+80 25
+```
+
+### Задание 4
+
+```cpp
+#include <iostream>
+
+void split(int boxes, int capacity, int& full, int& rest) {
+    full = boxes / capacity;
+    rest = boxes % capacity;
+}
+
+int main() {
+    int boxes, capacity;
+    std::cin >> boxes >> capacity;
+    int full = 0;
+    int rest = 0;
+
+    split(boxes, capacity, full, rest);
+    std::cout << full << ' ' << rest << '\n';
+}
+```
+
+**Вывод при вводе `47 6`**
+
+```text
+7 5
+```
+
+`boxes` и `capacity` получают копии значений. Через ссылки `full` и `rest` функция записывает результаты в переменные из `main`.
+
+### Задание 5
+
+```cpp
+#include <iostream>
+
+int main() {
+    int readings[5]{};
+    for (auto& x : readings) {
+        std::cin >> x;
+    }
+
+    int delta;
+    std::cin >> delta;
+    for (auto& x : readings) {
+        x += delta;
+    }
+
+    int sum = 0;
+    const char* separator = "";
+    for (const auto& x : readings) {
+        std::cout << separator << x;
+        separator = " ";
+        sum += x;
+    }
+    std::cout << '\n' << sum << '\n';
+}
+```
+
+**Вывод при вводе `2 4 6 8 10 3`**
+
+```text
+5 7 9 11 13
+45
+```
+
+### Задание 6
+
+```cpp
+#include <iostream>
+
+void adjust(double& x) {
+    x += 0.5;
+}
+
+int main() {
+    double value = 2.5;
+    adjust(value);
+    std::cout << value << '\n';
+}
+```
+
+**Вывод**
+
+```text
+3
+```
+
+Параметр `int&` требует переменную типа `int`. Преобразование `double` в `int` создало бы временное значение, с которым неконстантная ссылка связаться не может. Параметр `double&` связывается непосредственно с `value`.
